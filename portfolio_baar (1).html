@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erisa Gashi — Online-Kommunikation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0f0e0d;--off-white:#f5f2ee;--warm-mid:#e8e3dc;--sand:#c8bfb0;
+  --baar-blue:#1B3A6B;--baar-gold:#C8A040;
+  --accent:#1B3A6B;--accent-light:#dce7f5;--muted:#7a7268;
+  --serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--off-white);color:var(--black);font-size:16px;line-height:1.6;cursor:none}
+.cursor{position:fixed;width:10px;height:10px;background:var(--baar-gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s}
+.cursor.grow{width:38px;height:38px;opacity:.2}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(245,242,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--warm-mid)}
+.nav-logo{font-family:var(--serif);font-size:1.05rem}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--baar-blue)}
+
+.hero{min-height:88vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:6rem 3rem 3rem;gap:4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;bottom:-100px;right:-60px;width:420px;height:420px;border-radius:50%;background:var(--accent-light);opacity:.3}
+.hero-tag{display:inline-block;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--baar-blue);border:1px solid var(--baar-blue);padding:.28rem .75rem;border-radius:2px;margin-bottom:1.2rem}
+.hero h1{font-family:var(--serif);font-size:clamp(2.6rem,4.5vw,4.4rem);line-height:1.05;font-weight:400;margin-bottom:1.2rem;position:relative;z-index:1}
+.hero h1 em{font-style:italic;color:var(--baar-blue)}
+.hero-sub{font-size:.98rem;color:var(--muted);line-height:1.75;max-width:400px}
+.hero-right{position:relative;z-index:1}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.stat-card{background:white;border:1px solid var(--warm-mid);padding:1.3rem 1.4rem;border-radius:4px;transition:transform .2s,box-shadow .2s}
+.stat-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.07)}
+.stat-card.full{grid-column:span 2;background:var(--baar-blue);color:var(--off-white);border-color:var(--baar-blue)}
+.stat-num{font-family:var(--serif);font-size:2.4rem;line-height:1;margin-bottom:.3rem;color:var(--baar-blue)}
+.full .stat-num{color:var(--baar-gold)}
+.stat-label{font-size:.75rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.full .stat-label{color:rgba(245,242,238,.5)}
+.stat-desc{font-size:.85rem;margin-top:.25rem;color:var(--muted)}
+.full .stat-desc{color:rgba(245,242,238,.6)}
+
+.work-section{background:white;padding:5rem 3rem}
+.section-label{font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--baar-blue);margin-bottom:.8rem}
+.section-title{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;line-height:1.15;margin-bottom:2.5rem}
+
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.work-card{border:1px solid var(--warm-mid);border-radius:4px;overflow:hidden;transition:transform .25s;cursor:none}
+.work-card:hover{transform:translateY(-5px)}
+.work-card.span2{grid-column:span 2}
+.card-visual{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-visual.h260{height:260px}
+.card-visual.h200{height:200px}
+
+.vzug-bg{background:#1a1a18;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;gap:.9rem}
+.vzug-tagline{font-family:var(--serif);font-size:1.7rem;color:#f0ebe4;text-align:center;line-height:1.2}
+.vzug-tagline em{color:#C8A040;font-style:italic}
+.vzug-chips{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.3rem}
+.vzug-chips span{font-size:.65rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;border:1px solid rgba(200,190,176,.3);color:rgba(200,190,176,.65);padding:.22rem .6rem;border-radius:2px}
+
+.social-bg{background:#f0ede8;width:100%;height:100%;padding:1.4rem;display:flex;align-items:center;justify-content:center;gap:.8rem}
+.post-mock{background:white;border:1px solid #e0d9d0;border-radius:6px;padding:.9rem;width:140px;font-size:.72rem}
+.post-top{display:flex;align-items:center;gap:.4rem;margin-bottom:.55rem}
+.post-avatar{width:22px;height:22px;border-radius:50%;background:var(--baar-blue);display:flex;align-items:center;justify-content:center;color:white;font-size:.55rem;font-weight:600;flex-shrink:0}
+.post-name{font-weight:500;font-size:.68rem;color:#222}
+.post-handle{font-size:.6rem;color:#999}
+.post-hook{font-weight:600;font-size:.72rem;color:#1a1a18;line-height:1.35;margin-bottom:.4rem}
+.post-text{font-size:.67rem;color:#888;line-height:1.5}
+.post-badge{display:inline-block;font-size:.55rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .45rem;border-radius:2px;margin-top:.45rem}
+.post-badge.li{background:#e8f0fb;color:#1a6bc4}
+.post-badge.fb{background:#eef2fb;color:#1877f2}
+
+.nl-bg{background:#eef1f6;width:100%;height:100%;padding:1.2rem;display:flex;align-items:center;justify-content:center}
+.email-mock{background:white;border:1px solid #d5dce8;border-radius:4px;overflow:hidden;width:100%;max-width:240px}
+.email-topbar{background:#1B3A6B;padding:.45rem .7rem;display:flex;gap:.4rem;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%}
+.email-subj{padding:.5rem .75rem .3rem;font-size:.73rem;font-weight:500;border-bottom:1px solid #f0ebe4;color:var(--black)}
+.email-hero{background:#1a1a18;padding:.9rem .75rem;text-align:center}
+.email-hero p{font-family:var(--serif);color:#f0ebe4;font-size:.9rem;line-height:1.3}
+.email-body{padding:.6rem .75rem;font-size:.7rem;color:#666;line-height:1.5}
+.email-btn{display:inline-block;background:#1B3A6B;color:#f0ebe4;padding:.28rem .7rem;font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;border-radius:2px;margin-top:.35rem}
+
+.tools-bg{background:#f0ede8;width:100%;height:100%;padding:1.2rem;display:flex;align-items:center;justify-content:center}
+.tool-flow{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;justify-content:center}
+.tool-pill{background:white;border:1px solid var(--warm-mid);padding:.45rem .9rem;border-radius:100px;font-size:.78rem;font-weight:500;display:flex;align-items:center;gap:.35rem}
+.tool-pip{width:6px;height:6px;border-radius:50%}
+.tool-sep{color:var(--sand);font-size:1rem}
+.ai-pill{background:var(--baar-blue);color:var(--off-white);padding:.45rem .9rem;border-radius:100px;font-size:.78rem;font-weight:500}
+
+.card-meta{padding:1.1rem 1.3rem;display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem}
+.card-title{font-family:var(--serif);font-size:1.05rem;font-weight:400;margin-bottom:.2rem}
+.card-desc{font-size:.8rem;color:var(--muted);line-height:1.55}
+.card-link{display:inline-flex;align-items:center;gap:.3rem;font-size:.75rem;color:var(--baar-blue);text-decoration:none;margin-top:.4rem;font-weight:500;transition:gap .2s}
+.card-link:hover{gap:.55rem}
+.ctag{font-size:.65rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;background:var(--accent-light);color:var(--baar-blue);padding:.25rem .6rem;border-radius:2px;white-space:nowrap;flex-shrink:0}
+
+.skills-section{background:var(--off-white);padding:5rem 3rem}
+.skills-layout{display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.skill-block{padding:1.3rem;border:1px solid var(--warm-mid);border-radius:4px;background:white;transition:border-color .2s}
+.skill-block:hover{border-color:var(--baar-blue)}
+.skill-icon{width:28px;height:28px;background:var(--accent-light);border-radius:3px;display:flex;align-items:center;justify-content:center;margin-bottom:.75rem;font-size:.8rem;color:var(--baar-blue)}
+.skill-title{font-weight:500;font-size:.88rem;margin-bottom:.35rem}
+.skill-list{font-size:.78rem;color:var(--muted);line-height:1.85}
+
+/* PROCESS: hell statt schwarz */
+.process-section{background:#f0f2f5;color:var(--black);padding:5rem 3rem}
+.process-section .section-label{color:var(--baar-blue)}
+.process-section .section-title{color:var(--black);margin-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:2.5rem;border:1px solid #d5dce8;border-radius:4px;overflow:hidden;background:white}
+.step{padding:1.75rem 1.5rem;border-right:1px solid #d5dce8;position:relative;background:white}
+.step:last-child{border-right:none}
+.step-n{font-family:var(--serif);font-size:2.5rem;color:rgba(27,58,107,.07);position:absolute;top:1.25rem;right:1.25rem;line-height:1}
+.step-dot{width:7px;height:7px;background:var(--baar-gold);border-radius:50%;margin-bottom:.85rem}
+.step-title{font-weight:500;font-size:.88rem;margin-bottom:.4rem;color:var(--black)}
+.step-desc{font-size:.78rem;color:var(--muted);line-height:1.65}
+
+.contact-section{background:var(--baar-blue);padding:7rem 3rem;text-align:center}
+.contact-section .section-label{color:var(--baar-gold)}
+.contact-section .section-title{color:white;margin-bottom:.9rem}
+.contact-section p{color:rgba(255,255,255,.65);max-width:440px;margin:0 auto 2.2rem;font-size:.98rem}
+.contact-links{display:flex;justify-content:center;gap:.85rem;flex-wrap:wrap}
+.cbtn{display:inline-flex;align-items:center;gap:.45rem;padding:.8rem 1.65rem;text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.03em;border-radius:2px;transition:transform .15s,background .2s,border-color .2s}
+.cbtn:hover{transform:translateY(-2px)}
+.cbtn.primary{background:var(--baar-gold);color:var(--baar-blue)}
+.cbtn.primary:hover{background:#deb84a}
+.cbtn.secondary{background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.3)}
+.cbtn.secondary:hover{border-color:rgba(255,255,255,.7);color:white}
+
+footer{background:#12284e;color:rgba(245,242,238,.3);text-align:center;padding:1.75rem;font-size:.75rem;letter-spacing:.05em}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:5.5rem 1.5rem 2.5rem}
+  .work-grid{grid-template-columns:1fr}
+  .work-card.span2{grid-column:span 1}
+  .skills-layout{grid-template-columns:1fr;gap:2rem}
+  .skills-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-right:none;border-bottom:1px solid #d5dce8}
+  nav{padding:1rem 1.5rem}
+  .social-bg{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="nav-logo">Erisa Gashi</div>
+  <ul class="nav-links">
+    <li><a href="#arbeit">Arbeit</a></li>
+    <li><a href="#kompetenzen">Kompetenzen</a></li>
+    <li><a href="#arbeitsweise">Arbeitsweise</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-tag">Fachperson Online-Kommunikation</div>
+    <h1>Inhalte, die<br><em>ankommen.</em></h1>
+    <p class="hero-sub">Ich plane, schreibe und publiziere digitale Kommunikation von der Kampagnenkonzeption bis zur Website-Pflege. Mehrsprachig, kanalübergreifend und eigenverantwortlich.</p>
+  </div>
+  <div class="reveal">
+    <div class="stat-grid">
+
+      <div class="stat-card">
+        <div class="stat-num">MA</div>
+        <div class="stat-label">Kommunikationswiss.</div>
+        <div class="stat-desc">Universität Zürich, laufend</div>
+      </div>
+      <div class="stat-card full">
+        <div class="stat-num">Von A bis Z</div>
+        <div class="stat-label">Briefing bis Publikation</div>
+        <div class="stat-desc">Kampagnen, Produkt-Launches und Mini-Pushes von der ersten Idee bis zum veröffentlichten Inhalt. Eigenverantwortlich.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARBEIT -->
+<section class="work-section" id="arbeit">
+  <div class="section-label">Ausgewählte Projekte</div>
+  <h2 class="section-title">Kommunikation über alle Kanäle.</h2>
+  <div class="work-grid">
+
+    <!-- V-ZUG Kochfelder -->
+    <div class="work-card span2 reveal">
+      <div class="card-visual h260 vzug-bg">
+        <div style="font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:#888;margin-bottom:.6rem">V-ZUG AG / Global Product Marketing</div>
+        <div class="vzug-tagline">Das passende Kochfeld<br>für jedes <em>Zuhause.</em></div>
+        <p style="font-size:.78rem;color:rgba(200,190,176,.55);max-width:420px;text-align:center;margin-top:.5rem">Kampagne von Anfang bis Ende eigenverantwortlich betreut: Landingpage, Newsletter, Agenturkoordination, 4 Sprachen.</p>
+        <div class="vzug-chips">
+          <span>Landingpage</span><span>Newsletter</span><span>Agentur-Briefing</span><span>CMS-Pflege</span><span>Mehrsprachig</span>
+        </div>
+      </div>
+      <div class="card-meta">
+        <div>
+          <div class="card-title">Kochfelder-Kampagne / V-ZUG</div>
+          <div class="card-desc">Vollständige Kampagne für V-ZUGs Kochfeld-Sortiment. Konzeption, Texterstellung und Kanaladaption in DE, EN, FR und IT. Website-Pflege im CMS, Newsletter-Produktion sowie Briefing und Koordination externer Agenturen.</div>
+          <a href="https://www.vzug.com/ch/de/cooktops-curated-for-your-home" target="_blank" class="card-link">Live-Seite ansehen &#8594;</a>
+        </div>
+        <span class="ctag">Kampagne</span>
+      </div>
+    </div>
+
+    <!-- Social Media / Canva -->
+    <div class="work-card reveal">
+      <div class="card-visual h200 social-bg">
+        <div class="post-mock">
+          <div class="post-top">
+            <div class="post-avatar" style="background:#5a6a7a">WL</div>
+            <div><div class="post-name">WAS Luzern</div><div class="post-handle">LinkedIn</div></div>
+          </div>
+          <div class="post-hook">Was passiert, wenn Arbeit plötzlich keinen Ort mehr hat?</div>
+          <div class="post-text">Homeoffice klingt nach Freiheit. Für viele fehlt die Grenze.</div>
+          <span class="post-badge li">LinkedIn</span>
+        </div>
+        <div class="post-mock">
+          <div class="post-top">
+            <div class="post-avatar" style="background:#5a6a7a">WL</div>
+            <div><div class="post-name">WAS Luzern</div><div class="post-handle">Facebook</div></div>
+          </div>
+          <div class="post-hook">Neue Tools allein verändern nichts. Die Menschen dahinter schon.</div>
+          <div class="post-text">So haben wir Microsoft Teams intern eingeführt.</div>
+          <span class="post-badge fb">Facebook</span>
+        </div>
+      </div>
+      <div class="card-meta">
+        <div>
+          <div class="card-title">Social Media und Canva AI</div>
+          <div class="card-desc">Informativer Content mit prägnanten Einstiegen für LinkedIn und Facebook, erstellt mit Canva und Canva AI. Für WAS Luzern im Rahmen des Praktikums Unternehmenskommunikation.</div>
+        </div>
+        <span class="ctag">Social</span>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="work-card reveal">
+      <div class="card-visual h200 nl-bg">
+        <div class="email-mock">
+          <div class="email-topbar">
+            <div class="dot" style="background:#ff5f57"></div>
+            <div class="dot" style="background:#febc2e"></div>
+            <div class="dot" style="background:#28c840"></div>
+          </div>
+          <div class="email-subj">Neu: Das passende Kochfeld entdecken</div>
+          <div class="email-hero"><p>Schweizer Qualität.<br>Für jede Küche.</p></div>
+          <div class="email-body">
+            <p>V-ZUGs kuratiertes Kochfeld-Sortiment, für die Art, wie Sie täglich kochen.</p>
+            <span class="email-btn">Jetzt entdecken</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-meta">
+        <div>
+          <div class="card-title">Newsletter und Launch-Kommunikation</div>
+          <div class="card-desc">Kampagnen-Newsletter und Produkt-Launch-Inhalte für V-ZUG. Texterstellung, Agentur-Briefing und mehrsprachige Qualitätsprüfung vor dem Versand.</div>
+        </div>
+        <span class="ctag">Newsletter</span>
+      </div>
+    </div>
+
+    <!-- KI-Workflow -->
+    <div class="work-card span2 reveal">
+      <div class="card-visual h200 tools-bg">
+        <div>
+          <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:1rem">Täglicher Content-Workflow</p>
+          <div class="tool-flow">
+            <div class="tool-pill"><div class="tool-pip" style="background:#C8A040"></div>Canva AI</div>
+            <span class="tool-sep">+</span>
+            <div class="ai-pill">Higgsfield / Kling</div>
+            <span class="tool-sep">+</span>
+            <div class="tool-pill"><div class="tool-pip" style="background:#e04e2f"></div>Adobe CC</div>
+            <span class="tool-sep">+</span>
+            <div class="tool-pill"><div class="tool-pip" style="background:#1B3A6B"></div>Nano Banana Pro</div>
+          </div>
+          <p style="font-size:.72rem;color:var(--muted);text-align:center;margin-top:1rem">Foto und Video · KI-gestützte Bildbearbeitung · Copy-Produktion</p>
+        </div>
+      </div>
+      <div class="card-meta">
+        <div>
+          <div class="card-title">KI-gestützte Workflows</div>
+          <div class="card-desc">Canva AI, Higgsfield und Nano Banana Pro im täglichen Einsatz für schnellere Content-Produktion. KI dort einsetzen, wo sie hilft. Informelle Weiterbildung ist für mich genauso wichtig wie formale.</div>
+        </div>
+        <span class="ctag">Tools</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- KOMPETENZEN -->
+<section class="skills-section" id="kompetenzen">
+  <div class="skills-layout">
+    <div class="reveal">
+      <div class="section-label">Was ich mitbringe</div>
+      <h2 class="section-title">Praxis aus dem täglichen Betrieb.</h2>
+      <p style="color:var(--muted);font-size:.93rem;line-height:1.8;margin-top:.9rem">Zuverlässig, eigenverantwortlich und vertraut mit mehreren Kanälen und Teams gleichzeitig. Ich liefere konsistente Inhalte auch unter Zeitdruck.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-block">
+        <div class="skill-icon">&#9632;</div>
+        <div class="skill-title">Website und CMS</div>
+        <div class="skill-list">Produktseiten &middot; Landingpages<br>Inhaltspflege &middot; SEO-Texte<br>Mehrsprachige Versionen</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-icon">&#9632;</div>
+        <div class="skill-title">Social Media</div>
+        <div class="skill-list">Facebook &middot; LinkedIn<br>Content-Planung und Publishing<br>Visuelles Storytelling</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-icon">&#9632;</div>
+        <div class="skill-title">Foto und Video</div>
+        <div class="skill-list">Content-Produktion<br>Videodreh-Planung und Briefing<br>CapCut &middot; Higgsfield &middot; Kling</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-icon">&#9632;</div>
+        <div class="skill-title">Kampagnen</div>
+        <div class="skill-list">Konzeption bis Publikation<br>Agenturkoordination<br>Launch und Mini-Pushes</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-icon">&#9632;</div>
+        <div class="skill-title">Sprachen</div>
+        <div class="skill-list">Deutsch &middot; Schweizerdeutsch (Muttersprache)<br>Englisch C1 &middot; Français B1<br>Albanisch (Muttersprache)</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-icon">&#9632;</div>
+        <div class="skill-title">KI-Tools</div>
+        <div class="skill-list">Canva und Canva AI<br>Nano Banana Pro &middot; Higgsfield<br>Adobe CC (Grundkenntnisse)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARBEITSWEISE -->
+<section class="process-section" id="arbeitsweise">
+  <div class="section-label">Wie ich arbeite</div>
+  <h2 class="section-title">Sauber. Eigenverantwortlich. Fertig.</h2>
+  <div class="steps reveal">
+    <div class="step">
+      <div class="step-n">01</div>
+      <div class="step-dot"></div>
+      <div class="step-title">Verstehen</div>
+      <div class="step-desc">Ziel, Kanal und Tonalität klar definieren, bevor der erste Satz entsteht.</div>
+    </div>
+    <div class="step">
+      <div class="step-n">02</div>
+      <div class="step-dot"></div>
+      <div class="step-title">Produzieren</div>
+      <div class="step-desc">Text, Bild und Video im bestehenden Design-System. Konsistent, nicht improvisiert.</div>
+    </div>
+    <div class="step">
+      <div class="step-n">03</div>
+      <div class="step-dot"></div>
+      <div class="step-title">KI gezielt einsetzen</div>
+      <div class="step-desc">Canva AI und Nano Banana Pro dort, wo sie helfen. Praktisch, nicht für den Effekt.</div>
+    </div>
+    <div class="step">
+      <div class="step-n">04</div>
+      <div class="step-dot"></div>
+      <div class="step-title">Prüfen und publizieren</div>
+      <div class="step-desc">Qualitätskontrolle über alle Sprachen und Formate vor jeder Veröffentlichung.</div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="contact-section" id="kontakt">
+  <div class="section-label">Bewerbung</div>
+  <h2 class="section-title reveal">Bereit für Baar.</h2>
+  <p class="reveal">Fachperson Online-Kommunikation (80%) bei der Einwohnergemeinde Baar. Eintritt 1. September 2026 oder nach Vereinbarung.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:erisa_01@icloud.com" class="cbtn primary">E-Mail &#8594;</a>
+    <a href="tel:+41789765405" class="cbtn secondary">+41 78 976 54 05</a>
+  </div>
+</section>
+
+<footer>Erisa Gashi / Online-Kommunikation / Luzern, Schweiz</footer>
+
+<script>
+const cur=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.querySelectorAll('a,.work-card,.skill-block,.stat-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('grow'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('grow'));
+});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*70);obs.unobserve(e.target)}
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
+});
+</script>
+</body>
+</html>
